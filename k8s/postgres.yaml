@@ -13,7 +13,9 @@ metadata:
   name: postgres-pvc
   namespace: employee-app
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: default
   resources:
     requests:
       storage: 5Gi
@@ -25,6 +27,8 @@ metadata:
   namespace: employee-app
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: postgres
@@ -48,12 +52,17 @@ spec:
                 secretKeyRef:
                   name: postgres-secret
                   key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
           volumeMounts:
             - name: postgres-storage
               mountPath: /var/lib/postgresql/data
           readinessProbe:
             exec:
-              command: ["sh", "-c", "pg_isready -U appuser -d employees"]
+              command:
+                - sh
+                - -c
+                - pg_isready -U appuser -d employees
             initialDelaySeconds: 10
             periodSeconds: 5
       volumes:

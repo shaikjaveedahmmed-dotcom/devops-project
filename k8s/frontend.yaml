@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: YOUR_ACR_NAME.azurecr.io/gisfy-frontend:latest
+          image: gisfydevopsregistry123.azurecr.io/gisfy-frontend:v1
           ports:
             - containerPort: 80
           resources:
